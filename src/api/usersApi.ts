@@ -24,6 +24,16 @@ export const usersApi = {
     if (!response.data.success) throw new Error(response.data.message || 'Unable to update user.')
     return response.data
   },
+  async saveName(id: number, name: string): Promise<ApiEnvelope> {
+    const { data } = await api.put<ApiEnvelope>(`/users/${id}/name`, { name }, { failurePresentation: 'local' })
+    if (!data.success) throw new Error(data.message || 'Unable to save user name.')
+    return data
+  },
+  async removeName(id: number): Promise<ApiEnvelope> {
+    const { data } = await api.delete<ApiEnvelope>(`/users/${id}/name`, { failurePresentation: 'local' })
+    if (!data.success) throw new Error(data.message || 'Unable to remove user name.')
+    return data
+  },
   async export(filters: Filters): Promise<Blob> {
     const response = await api.get<Blob>('/users/export', { params: filters, responseType: 'blob', failurePresentation: 'local' })
     return response.data

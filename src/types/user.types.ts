@@ -2,6 +2,8 @@ export interface WifiUser {
   id: number
   mac_address: string
   phone_number: string | null
+  registered_phone_number?: string | null
+  name?: string | null
   ip_address: string | null
   last_login_at: string | null
   download_bytes: number | string | null

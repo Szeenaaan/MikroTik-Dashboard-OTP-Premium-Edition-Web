@@ -412,3 +412,30 @@ body { line-height: 1.5; }
 .password-fields .form-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .password-legend { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 650px) { .password-setting form > .app-button { width: 100%; } }
+
+/* Give record tables the available width while keeping any overflow in their own region. */
+.page-content:has(> .records-page) {
+  max-width: none;
+  padding-inline: clamp(16px, 2vw, 32px);
+}
+.records-page .table-card { padding-inline: clamp(12px, 1.5vw, 24px); }
+.records-table { min-width: 960px; white-space: normal; }
+.records-table th, .records-table td { padding-inline: 12px; }
+.users-records-table { table-layout: fixed; min-width: 1024px; }
+.users-records-table .users-record-id { width: 56px; }
+.users-records-table .users-record-sessions { width: 96px; }
+.users-records-table .users-record-actions { width: 80px; }
+.records-table td, .records-table td strong { font-size: 14px; }
+.records-table tbody td { color: var(--text); font-weight: 700; }
+.records-table tbody td small { font-weight: 400; }
+.records-table .records-actions { text-align: center; }
+.records-table .records-actions .action-menu { vertical-align: middle; }
+.records-table td { padding-block: 12px; vertical-align: middle; overflow-wrap: anywhere; }
+.records-table .records-number { font-variant-numeric: tabular-nums; }
+.records-table .status-badge { white-space: normal; }
+.records-table .badge-dot { flex-shrink: 0; }
+.records-table .records-actions {
+  position: sticky;
+  right: 0;
+}
+.records-table td.records-actions { background: var(--panel); }
